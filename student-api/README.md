@@ -189,3 +189,7 @@ db.students.find()
 - Clic droit sur le projet → Maven → Update Project
 - Vérifier que Java 17 est configuré dans Project Properties
 
+
+
+
+

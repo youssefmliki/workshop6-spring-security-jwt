@@ -10,3 +10,4 @@ public interface StudentRepository extends MongoRepository<Student, String> {
     // You can add custom query methods here if needed
 }
 
+

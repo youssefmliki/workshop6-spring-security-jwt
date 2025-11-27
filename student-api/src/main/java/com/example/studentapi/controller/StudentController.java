@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,8 +35,9 @@ public class StudentController {
                      .orElse(ResponseEntity.notFound().build());
     }
     
-    // POST create new student
+    // POST create new student - ADMIN only
     @PostMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<?> createStudent(@Valid @RequestBody Student student) {
         // Validate age (must be at least 20 years old)
         if (student.getAge() < 20) {
@@ -47,8 +49,9 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
     
-    // PUT update student
+    // PUT update student - ADMIN only
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<?> updateStudent(@PathVariable String id, 
                                           @Valid @RequestBody Student student) {
         // Validate age (must be at least 20 years old)
@@ -66,8 +69,9 @@ public class StudentController {
         return ResponseEntity.ok(updated);
     }
     
-    // DELETE student
+    // DELETE student - ADMIN only
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteStudent(@PathVariable String id) {
         if (!repo.existsById(id)) {
             return ResponseEntity.notFound().build();
@@ -77,4 +81,5 @@ public class StudentController {
         return ResponseEntity.noContent().build();
     }
 }
+
 
